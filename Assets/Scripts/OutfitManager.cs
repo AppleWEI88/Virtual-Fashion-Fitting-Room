@@ -3,7 +3,7 @@ using UnityEngine;
 public class OutfitManager : MonoBehaviour
 {
     // 第一件商品（红帽子）
-    public GameObject hatToToggle; 
+    public GameObject hatToToggle;
     // 第二件商品（蓝衣服）
     public GameObject shirtToToggle;
 
@@ -23,5 +23,11 @@ public class OutfitManager : MonoBehaviour
         {
             shirtToToggle.SetActive(!shirtToToggle.activeSelf);
         }
+    }
+
+    // 返回主菜单的方法
+    public void BackToMenu()
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenuScene");
     }
 }
