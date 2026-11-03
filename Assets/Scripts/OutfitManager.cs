@@ -1,13 +1,14 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class OutfitManager : MonoBehaviour
 {
-    // 第一件商品（红帽子）
-    public GameObject hatToToggle;
-    // 第二件商品（蓝衣服）
+    public GameObject hatToToggle; 
     public GameObject shirtToToggle;
+    
+    // 新增：结算面板
+    public GameObject resultPanel;
 
-    // 控制帽子的方法
     public void ToggleHat()
     {
         if (hatToToggle != null)
@@ -16,7 +17,6 @@ public class OutfitManager : MonoBehaviour
         }
     }
 
-    // 控制衣服的方法
     public void ToggleShirt()
     {
         if (shirtToToggle != null)
@@ -25,9 +25,17 @@ public class OutfitManager : MonoBehaviour
         }
     }
 
-    // 返回主菜单的方法
     public void BackToMenu()
     {
-        UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenuScene");
+        SceneManager.LoadScene("MainMenuScene");
+    }
+
+    // 新增：显示结算面板
+    public void ShowResult()
+    {
+        if (resultPanel != null)
+        {
+            resultPanel.SetActive(true);
+        }
     }
 }
