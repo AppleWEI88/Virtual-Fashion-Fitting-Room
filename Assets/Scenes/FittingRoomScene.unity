@@ -407,6 +407,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   controller: {fileID: 136401562}
   speed: 3
+--- !u!95 &136401564
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 136401560}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: 73fe8673c9a18334e836a4767bf49367, type: 3}
+  m_Controller: {fileID: 9100000, guid: 86173dd5cdbbc864aa07153dff790e67, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &240842969
 GameObject:
   m_ObjectHideFlags: 0
@@ -3099,6 +3121,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 554a33a55d85b4843bde88fed371bb5d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 136401563}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 554a33a55d85b4843bde88fed371bb5d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 136401564}
   m_SourcePrefab: {fileID: 100100000, guid: 554a33a55d85b4843bde88fed371bb5d, type: 3}
 --- !u!1 &2065582848
 GameObject:
