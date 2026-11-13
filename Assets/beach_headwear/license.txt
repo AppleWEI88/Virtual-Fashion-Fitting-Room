@@ -1,0 +1,8 @@
+Model Information:
+* title:	Beach headwear
+* source:	https://sketchfab.com/3d-models/beach-headwear-8f6e990603604a4e80b3703a878cf35c
+* author:	assetfactory (https://sketchfab.com/assetfactory)
+
+Model License:
+* license type:	SKETCHFAB Standard (https://sketchfab.com/licenses)
+* requirements:	Under basic restrictions, use worldwide, on all types of media, commercially or not, and in all types of derivative works
