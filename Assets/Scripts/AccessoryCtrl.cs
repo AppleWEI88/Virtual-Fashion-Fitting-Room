@@ -1,23 +1,52 @@
 using UnityEngine;
 
-public class AccessoryToggle : MonoBehaviour
+public class AccessoryCtrl : MonoBehaviour
 {
-    public GameObject necklace;
-    public GameObject bangle;
-    public GameObject ring;
+    public GameObject Bangle;
+    public GameObject Ring;
+    public GameObject Necklace;
 
-    public void ToggleNecklace()
+    private void Start()
     {
-        if (necklace != null) necklace.SetActive(!necklace.activeSelf);
+        Debug.Log("✅ AccessoryCtrl Started");
+        Debug.Log("Bangle = " + (Bangle != null ? "Assigned" : "NULL"));
+        Debug.Log("Ring = " + (Ring != null ? "Assigned" : "NULL"));
+        Debug.Log("Necklace = " + (Necklace != null ? "Assigned" : "NULL"));
     }
 
     public void ToggleBangle()
     {
-        if (bangle != null) bangle.SetActive(!bangle.activeSelf);
+        if (Bangle == null)
+        {
+            Debug.LogError("❌ Bangle reference is NULL");
+            return;
+        }
+        bool state = !Bangle.activeSelf;
+        Bangle.SetActive(state);
+        Debug.Log("🔁 Toggle Bangle -> " + state);
     }
 
     public void ToggleRing()
     {
-        if (ring != null) ring.SetActive(!ring.activeSelf);
+        if (Ring == null)
+        {
+            Debug.LogError("❌ Ring reference is NULL");
+            return;
+        }
+        bool state = !Ring.activeSelf;
+        Ring.SetActive(state);
+        Debug.Log("🔁 Toggle Ring -> " + state);
+    }
+
+    public void ToggleNecklace()
+    {
+        if (Necklace == null)
+        {
+            Debug.LogError("❌ Necklace reference is NULL");
+            return;
+        }
+        bool state = !Necklace.activeSelf;
+        Necklace.SetActive(state);
+        Debug.Log("🔁 Toggle Necklace -> " + state);
     }
 }

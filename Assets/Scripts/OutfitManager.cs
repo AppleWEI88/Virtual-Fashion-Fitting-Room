@@ -3,59 +3,43 @@ using UnityEngine.SceneManagement;
 
 public class OutfitManager : MonoBehaviour
 {
-    [Header("Clothing References")]
-    public GameObject hatToToggle;
-    public GameObject shirtToToggle;
-    public GameObject dressToToggle;
-    public GameObject braceletToToggle;
-    public GameObject necklaceToToggle;
+    [Header("Clothing")]
+    public GameObject shirt;
+    public GameObject dress;
+    public GameObject hat;
 
-    [Header("UI Panel")]
+    [Header("UI Panels")]
+    public GameObject fittingPanel;
     public GameObject resultPanel;
-
-    void Start()
-    {
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-    }
-
-    public void ToggleHat()
-    {
-        if (hatToToggle != null)
-            hatToToggle.SetActive(!hatToToggle.activeSelf);
-    }
 
     public void ToggleShirt()
     {
-        if (shirtToToggle != null)
-            shirtToToggle.SetActive(!shirtToToggle.activeSelf);
+        if (shirt != null) shirt.SetActive(!shirt.activeSelf);
     }
 
     public void ToggleDress()
     {
-        if (dressToToggle != null)
-            dressToToggle.SetActive(!dressToToggle.activeSelf);
+        if (dress != null) dress.SetActive(!dress.activeSelf);
     }
 
-    public void ToggleBracelet()
+    public void ToggleHat()
     {
-        if (braceletToToggle != null)
-            braceletToToggle.SetActive(!braceletToToggle.activeSelf);
+        if (hat != null) hat.SetActive(!hat.activeSelf);
     }
 
-    public void ToggleNecklace()
+    public void StartFitting()
     {
-        if (necklaceToToggle != null)
-            necklaceToToggle.SetActive(!necklaceToToggle.activeSelf);
+        if (fittingPanel != null) fittingPanel.SetActive(true);
+        if (resultPanel != null) resultPanel.SetActive(false);
     }
 
-    public void ShowResult()
+    public void FinishCheckout()
     {
-        if (resultPanel != null)
-            resultPanel.SetActive(true);
+        if (fittingPanel != null) fittingPanel.SetActive(false);
+        if (resultPanel != null) resultPanel.SetActive(true);
     }
 
-    public void BackToMenu()
+    public void ReturnToMainMenu()
     {
         SceneManager.LoadScene("MainMenuScene");
     }
