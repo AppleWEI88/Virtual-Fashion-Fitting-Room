@@ -8,6 +8,9 @@ public class OutfitManager : MonoBehaviour
     public GameObject dress;
     public GameObject hat;
 
+    [Header("Jewellery")]
+    public AccessoryCtrl accessories;
+
     [Header("UI Panels")]
     public GameObject fittingPanel;
     public GameObject resultPanel;
@@ -43,4 +46,25 @@ public class OutfitManager : MonoBehaviour
     {
         SceneManager.LoadScene("MainMenuScene");
     }
+
+    // ---------- Presets ----------
+    void SetOutfit(bool wearShirt, bool wearDress, bool wearHat,
+                   bool bangle, bool ring, bool necklace)
+    {
+        if (shirt != null) shirt.SetActive(wearShirt);
+        if (dress != null) dress.SetActive(wearDress);
+        if (hat != null) hat.SetActive(wearHat);
+        if (accessories != null) accessories.SetAccessories(bangle, ring, necklace);
+    }
+
+    public void RandomOutfit()
+    {
+        SetOutfit(Random.value > 0.5f, Random.value > 0.5f, Random.value > 0.5f,
+                  Random.value > 0.5f, Random.value > 0.5f, Random.value > 0.5f);
+    }
+
+    public void PresetCasual()  { SetOutfit(true, false, true, true, false, false); }
+    public void PresetEvening() { SetOutfit(false, true, false, true, true, true); }
+    public void ClearOutfit()   { SetOutfit(false, false, false, false, false, false); }
 }
+

@@ -49,4 +49,12 @@ public class AccessoryCtrl : MonoBehaviour
         Necklace.SetActive(state);
         Debug.Log("🔁 Toggle Necklace -> " + state);
     }
+
+    // Used by OutfitManager presets
+    public void SetAccessories(bool bangle, bool ring, bool necklace)
+    {
+        if (Bangle != null) Bangle.SetActive(bangle);
+        if (Ring != null) Ring.SetActive(ring);
+        if (Necklace != null) Necklace.SetActive(necklace);
+    }
 }

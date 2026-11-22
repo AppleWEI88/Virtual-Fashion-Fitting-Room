@@ -2935,6 +2935,7 @@ MonoBehaviour:
   shirt: {fileID: 0}
   dress: {fileID: 0}
   hat: {fileID: 0}
+  accessories: {fileID: 0}
   fittingPanel: {fileID: 0}
   resultPanel: {fileID: 0}
 --- !u!4 &657348755
@@ -4304,6 +4305,7 @@ MonoBehaviour:
   shirt: {fileID: 1856282077}
   dress: {fileID: 1717737195}
   hat: {fileID: 487675422}
+  accessories: {fileID: 90494745}
   fittingPanel: {fileID: 0}
   resultPanel: {fileID: 233902874}
 --- !u!1001 &1599619449
