@@ -1,4 +1,5 @@
-using UnityEngine;
+
+ using UnityEngine;
 
 public class AccessoryCtrl : MonoBehaviour
 {
@@ -50,11 +51,17 @@ public class AccessoryCtrl : MonoBehaviour
         Debug.Log("🔁 Toggle Necklace -> " + state);
     }
 
-    // Used by OutfitManager presets
+    // Used by OutfitManager presets and load
     public void SetAccessories(bool bangle, bool ring, bool necklace)
     {
         if (Bangle != null) Bangle.SetActive(bangle);
         if (Ring != null) Ring.SetActive(ring);
         if (Necklace != null) Necklace.SetActive(necklace);
     }
+
+    // Used by OutfitManager save
+    public bool IsBangleOn()   { return Bangle != null && Bangle.activeSelf; }
+    public bool IsRingOn()     { return Ring != null && Ring.activeSelf; }
+    public bool IsNecklaceOn() { return Necklace != null && Necklace.activeSelf; }
 }
+
