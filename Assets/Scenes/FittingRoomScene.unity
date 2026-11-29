@@ -1438,6 +1438,7 @@ GameObject:
   - component: {fileID: 233902875}
   - component: {fileID: 233902877}
   - component: {fileID: 233902876}
+  - component: {fileID: 233902878}
   m_Layer: 5
   m_Name: Result Panel
   m_TagString: Untagged
@@ -1504,6 +1505,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 233902874}
   m_CullTransparentMesh: 1
+--- !u!114 &233902878
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 233902874}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 740e9c3ab93ab8744837a63f0606610b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PanelPop
+  duration: 0.18
 --- !u!1 &240842969
 GameObject:
   m_ObjectHideFlags: 0
@@ -1648,6 +1662,7 @@ GameObject:
   - component: {fileID: 255118748}
   - component: {fileID: 255118747}
   - component: {fileID: 255118746}
+  - component: {fileID: 255118750}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1748,6 +1763,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &255118750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 255118745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1af22294e9d82dc4a996fa99d0dae43d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFeedbackInstaller
 --- !u!1 &307547685 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -6689036041284674117, guid: 5707652dd18983f4184b1c78add10375, type: 3}
@@ -10870,6 +10897,7 @@ GameObject:
   - component: {fileID: 1876642323}
   - component: {fileID: 1876642322}
   - component: {fileID: 1876642321}
+  - component: {fileID: 1876642324}
   m_Layer: 5
   m_Name: Setting Panel
   m_TagString: Untagged
@@ -10965,6 +10993,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1876642319}
   m_CullTransparentMesh: 1
+--- !u!114 &1876642324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1876642319}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 740e9c3ab93ab8744837a63f0606610b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PanelPop
+  duration: 0.18
 --- !u!1 &1889544514
 GameObject:
   m_ObjectHideFlags: 0
