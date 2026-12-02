@@ -3226,6 +3226,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: bfb951d7f4f7f834aa2227ebcaa94e21, type: 3}
       insertIndex: -1
       addedObject: {fileID: 497539287}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: bfb951d7f4f7f834aa2227ebcaa94e21, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 497539292}
   m_SourcePrefab: {fileID: 100100000, guid: bfb951d7f4f7f834aa2227ebcaa94e21, type: 3}
 --- !u!1 &497539283 stripped
 GameObject:
@@ -3280,6 +3283,19 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: bfb951d7f4f7f834aa2227ebcaa94e21, type: 3}
   m_PrefabInstance: {fileID: 497539282}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &497539292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 497539283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24f4f565d7a84614e8f1a5e5c8399927, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeroRotator
+  speed: 30
 --- !u!1 &502675934
 GameObject:
   m_ObjectHideFlags: 0
