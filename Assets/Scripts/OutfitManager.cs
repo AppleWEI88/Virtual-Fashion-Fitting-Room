@@ -1,5 +1,12 @@
+using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+
+[System.Serializable]
+public class OutfitData
+{
+    public bool shirt, dress, hat, bangle, ring, necklace;
+}
 
 public class OutfitManager : MonoBehaviour
 {
@@ -17,8 +24,6 @@ public class OutfitManager : MonoBehaviour
 
     [Header("Save / Load")]
     public bool autoLoadOnStart = true;
-
-    const string SaveKey = "OutfitSaved";
 
     void Start()
     {
@@ -77,36 +82,53 @@ public class OutfitManager : MonoBehaviour
     public void PresetEvening() { SetOutfit(false, true, false, true, true, true); }
     public void ClearOutfit()   { SetOutfit(false, false, false, false, false, false); }
 
-    // ---------- Save / Load ----------
-    static int B(bool v) { return v ? 1 : 0; }
+    // ---------- Save / Load (JSON file) ----------
+    string SavePath
+    {
+        get { return Path.Combine(Application.persistentDataPath, "outfit.json"); }
+    }
 
     public void SaveOutfit()
     {
-        PlayerPrefs.SetInt("Shirt", B(shirt != null && shirt.activeSelf));
-        PlayerPrefs.SetInt("Dress", B(dress != null && dress.activeSelf));
-        PlayerPrefs.SetInt("Hat", B(hat != null && hat.activeSelf));
-        PlayerPrefs.SetInt("Bangle", B(accessories != null && accessories.IsBangleOn()));
-        PlayerPrefs.SetInt("Ring", B(accessories != null && accessories.IsRingOn()));
-        PlayerPrefs.SetInt("Necklace", B(accessories != null && accessories.IsNecklaceOn()));
-        PlayerPrefs.SetInt(SaveKey, 1);
-        PlayerPrefs.Save();
-        Debug.Log("💾 Outfit saved");
+        var data = new OutfitData
+        {
+            shirt = shirt != null && shirt.activeSelf,
+            dress = dress != null && dress.activeSelf,
+            hat = hat != null && hat.activeSelf,
+            bangle = accessories != null && accessories.IsBangleOn(),
+            ring = accessories != null && accessories.IsRingOn(),
+            necklace = accessories != null && accessories.IsNecklaceOn()
+        };
+
+        try
+        {
+            File.WriteAllText(SavePath, JsonUtility.ToJson(data, true));
+            Debug.Log("Outfit saved to " + SavePath);
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogWarning("Could not save outfit: " + e.Message);
+        }
     }
 
     public void LoadOutfit()
     {
-        if (PlayerPrefs.GetInt(SaveKey, 0) == 0)
+        if (!File.Exists(SavePath))
         {
             Debug.Log("No saved outfit yet");
             return;
         }
-        SetOutfit(PlayerPrefs.GetInt("Shirt") == 1,
-                  PlayerPrefs.GetInt("Dress") == 1,
-                  PlayerPrefs.GetInt("Hat") == 1,
-                  PlayerPrefs.GetInt("Bangle") == 1,
-                  PlayerPrefs.GetInt("Ring") == 1,
-                  PlayerPrefs.GetInt("Necklace") == 1);
-        Debug.Log("📂 Outfit loaded");
+
+        try
+        {
+            var data = JsonUtility.FromJson<OutfitData>(File.ReadAllText(SavePath));
+            SetOutfit(data.shirt, data.dress, data.hat,
+                      data.bangle, data.ring, data.necklace);
+            Debug.Log("Outfit loaded from " + SavePath);
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogWarning("Could not load outfit: " + e.Message);
+        }
     }
 }
-
