@@ -1,27 +1,38 @@
 using UnityEngine;
+using TMPro;
 
 public class ColorCustomizer : MonoBehaviour
 {
     [Header("Target")]
-    public GameObject target;          // the item to recolour (e.g. Black Dress)
-    public bool replaceTexture = true; // true = solid colour, false = tint the texture
+    public GameObject target;
+    public bool replaceTexture = true;
+
+    [Header("Two-tone pattern")]
+    public TMP_Text modeLabel;
+    bool editB = false;
 
     [Header("Palette")]
     public Color[] palette = new Color[]
     {
-        new Color(0.85f, 0.1f, 0.15f),  // 0 Red
-        new Color(0.15f, 0.35f, 0.85f), // 1 Blue
-        new Color(0.1f, 0.6f, 0.3f),    // 2 Green
-        new Color(0.95f, 0.5f, 0.7f),   // 3 Pink
-        new Color(0.5f, 0.2f, 0.7f)     // 4 Purple
+        new Color(0.85f, 0.1f, 0.15f),
+        new Color(0.15f, 0.35f, 0.85f),
+        new Color(0.1f, 0.6f, 0.3f),
+        new Color(0.95f, 0.5f, 0.7f),
+        new Color(0.5f, 0.2f, 0.7f)
     };
 
     Material[] mats;
     Color[] originalColors;
+    Color[] originalA;
+    Color[] originalB;
+    float[] originalStripes;
     Texture[] originalTextures;
 
     static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
     static readonly int BaseMap = Shader.PropertyToID("_BaseMap");
+    static readonly int ColorA = Shader.PropertyToID("_ColorA");
+    static readonly int ColorB = Shader.PropertyToID("_ColorB");
+    static readonly int Stripes = Shader.PropertyToID("_Stripes");
 
     void Start()
     {
@@ -34,18 +45,25 @@ public class ColorCustomizer : MonoBehaviour
         Renderer[] rends = target.GetComponentsInChildren<Renderer>(true);
         var list = new System.Collections.Generic.List<Material>();
         foreach (Renderer r in rends)
-            list.AddRange(r.materials); // material instances, shared assets stay untouched
+            list.AddRange(r.materials);
 
         mats = list.ToArray();
         originalColors = new Color[mats.Length];
+        originalA = new Color[mats.Length];
+        originalB = new Color[mats.Length];
+        originalStripes = new float[mats.Length];
         originalTextures = new Texture[mats.Length];
 
         for (int i = 0; i < mats.Length; i++)
         {
             if (mats[i].HasProperty(BaseColor)) originalColors[i] = mats[i].GetColor(BaseColor);
             if (mats[i].HasProperty(BaseMap)) originalTextures[i] = mats[i].GetTexture(BaseMap);
+            if (mats[i].HasProperty(ColorA)) originalA[i] = mats[i].GetColor(ColorA);
+            if (mats[i].HasProperty(ColorB)) originalB[i] = mats[i].GetColor(ColorB);
+            if (mats[i].HasProperty(Stripes)) originalStripes[i] = mats[i].GetFloat(Stripes);
         }
-        Debug.Log("🎨 ColorCustomizer ready, materials found: " + mats.Length);
+        UpdateLabel();
+        Debug.Log("ColorCustomizer ready, materials found: " + mats.Length);
     }
 
     public void SetColorByIndex(int index)
@@ -55,10 +73,29 @@ public class ColorCustomizer : MonoBehaviour
 
         foreach (Material m in mats)
         {
-            if (m.HasProperty(BaseColor)) m.SetColor(BaseColor, c);
-            if (replaceTexture && m.HasProperty(BaseMap)) m.SetTexture(BaseMap, null);
+            if (m.HasProperty(ColorA))
+            {
+                m.SetColor(editB ? ColorB : ColorA, c);
+            }
+            else
+            {
+                if (m.HasProperty(BaseColor)) m.SetColor(BaseColor, c);
+                if (replaceTexture && m.HasProperty(BaseMap)) m.SetTexture(BaseMap, null);
+            }
         }
-        Debug.Log("🎨 Colour changed to palette " + index);
+    }
+
+    public void ToggleEditTarget()
+    {
+        editB = !editB;
+        UpdateLabel();
+    }
+
+    public void SetStripes(float value)
+    {
+        if (mats == null) return;
+        foreach (Material m in mats)
+            if (m.HasProperty(Stripes)) m.SetFloat(Stripes, value);
     }
 
     public void ResetColor()
@@ -66,9 +103,25 @@ public class ColorCustomizer : MonoBehaviour
         if (mats == null) return;
         for (int i = 0; i < mats.Length; i++)
         {
-            if (mats[i].HasProperty(BaseColor)) mats[i].SetColor(BaseColor, originalColors[i]);
-            if (mats[i].HasProperty(BaseMap)) mats[i].SetTexture(BaseMap, originalTextures[i]);
+            if (mats[i].HasProperty(ColorA))
+            {
+                mats[i].SetColor(ColorA, originalA[i]);
+                mats[i].SetColor(ColorB, originalB[i]);
+                mats[i].SetFloat(Stripes, originalStripes[i]);
+            }
+            else
+            {
+                if (mats[i].HasProperty(BaseColor)) mats[i].SetColor(BaseColor, originalColors[i]);
+                if (mats[i].HasProperty(BaseMap)) mats[i].SetTexture(BaseMap, originalTextures[i]);
+            }
         }
-        Debug.Log("🎨 Colour reset");
+        editB = false;
+        UpdateLabel();
+    }
+
+    void UpdateLabel()
+    {
+        if (modeLabel == null) return;
+        modeLabel.text = editB ? "Edit: B" : "Edit: A";
     }
 }
