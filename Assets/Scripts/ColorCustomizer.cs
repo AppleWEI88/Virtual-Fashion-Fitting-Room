@@ -1,5 +1,6 @@
-using UnityEngine;
+using System.Collections.Generic;
 using TMPro;
+using UnityEngine;
 
 public class ColorCustomizer : MonoBehaviour
 {
@@ -7,26 +8,14 @@ public class ColorCustomizer : MonoBehaviour
     public GameObject target;
     public bool replaceTexture = true;
 
+    [Header("Extra targets (plain colour, e.g. the dress)")]
+    public GameObject[] extraTargets;
+
     [Header("Two-tone pattern")]
     public TMP_Text modeLabel;
-    bool editB = false;
 
     [Header("Palette")]
-    public Color[] palette = new Color[]
-    {
-        new Color(0.85f, 0.1f, 0.15f),
-        new Color(0.15f, 0.35f, 0.85f),
-        new Color(0.1f, 0.6f, 0.3f),
-        new Color(0.95f, 0.5f, 0.7f),
-        new Color(0.5f, 0.2f, 0.7f)
-    };
-
-    Material[] mats;
-    Color[] originalColors;
-    Color[] originalA;
-    Color[] originalB;
-    float[] originalStripes;
-    Texture[] originalTextures;
+    public Color[] palette = new Color[5];
 
     static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
     static readonly int BaseMap = Shader.PropertyToID("_BaseMap");
@@ -34,55 +23,78 @@ public class ColorCustomizer : MonoBehaviour
     static readonly int ColorB = Shader.PropertyToID("_ColorB");
     static readonly int Stripes = Shader.PropertyToID("_Stripes");
 
-    void Start()
+    class Saved
     {
-        if (target == null)
-        {
-            Debug.LogError("ColorCustomizer: target is not assigned");
-            return;
-        }
+        public GameObject owner;
+        public Material mat;
+        public bool twoTone;
+        public Color baseColor;
+        public Texture baseMap;
+        public Color a, b;
+        public float stripes;
+    }
 
-        Renderer[] rends = target.GetComponentsInChildren<Renderer>(true);
-        var list = new System.Collections.Generic.List<Material>();
-        foreach (Renderer r in rends)
-            list.AddRange(r.materials);
+    readonly List<Saved> shirt = new List<Saved>();
+    readonly List<Saved> extras = new List<Saved>();
+    bool editB;
 
-        mats = list.ToArray();
-        originalColors = new Color[mats.Length];
-        originalA = new Color[mats.Length];
-        originalB = new Color[mats.Length];
-        originalStripes = new float[mats.Length];
-        originalTextures = new Texture[mats.Length];
+    void Awake()
+    {
+        Collect(target, shirt);
+        if (extraTargets != null)
+            foreach (GameObject go in extraTargets) Collect(go, extras);
 
-        for (int i = 0; i < mats.Length; i++)
-        {
-            if (mats[i].HasProperty(BaseColor)) originalColors[i] = mats[i].GetColor(BaseColor);
-            if (mats[i].HasProperty(BaseMap)) originalTextures[i] = mats[i].GetTexture(BaseMap);
-            if (mats[i].HasProperty(ColorA)) originalA[i] = mats[i].GetColor(ColorA);
-            if (mats[i].HasProperty(ColorB)) originalB[i] = mats[i].GetColor(ColorB);
-            if (mats[i].HasProperty(Stripes)) originalStripes[i] = mats[i].GetFloat(Stripes);
-        }
+        Debug.Log("ColorCustomizer ready, materials found: " + (shirt.Count + extras.Count));
         UpdateLabel();
-        Debug.Log("ColorCustomizer ready, materials found: " + mats.Length);
+    }
+
+    void Collect(GameObject go, List<Saved> list)
+    {
+        if (go == null) return;
+        foreach (Renderer r in go.GetComponentsInChildren<Renderer>(true))
+        {
+            foreach (Material m in r.materials)
+            {
+                Saved s = new Saved();
+                s.owner = go;
+                s.mat = m;
+                s.twoTone = m.HasProperty(ColorA);
+                if (m.HasProperty(BaseColor)) s.baseColor = m.GetColor(BaseColor);
+                if (m.HasProperty(BaseMap)) s.baseMap = m.GetTexture(BaseMap);
+                if (s.twoTone)
+                {
+                    s.a = m.GetColor(ColorA);
+                    s.b = m.GetColor(ColorB);
+                    s.stripes = m.GetFloat(Stripes);
+                }
+                list.Add(s);
+            }
+        }
     }
 
     public void SetColorByIndex(int index)
     {
-        if (mats == null || index < 0 || index >= palette.Length) return;
+        if (palette == null || index < 0 || index >= palette.Length) return;
         Color c = palette[index];
+        c.a = 1f;
 
-        foreach (Material m in mats)
+        foreach (Saved s in shirt)
         {
-            if (m.HasProperty(ColorA))
-            {
-                m.SetColor(editB ? ColorB : ColorA, c);
-            }
-            else
-            {
-                if (m.HasProperty(BaseColor)) m.SetColor(BaseColor, c);
-                if (replaceTexture && m.HasProperty(BaseMap)) m.SetTexture(BaseMap, null);
-            }
+            if (s.owner == null || !s.owner.activeInHierarchy) continue;
+            if (s.twoTone) s.mat.SetColor(editB ? ColorB : ColorA, c);
+            else Paint(s.mat, c);
         }
+        foreach (Saved s in extras)
+        {
+            if (s.owner == null || !s.owner.activeInHierarchy) continue;
+            Paint(s.mat, c);
+        }
+    }
+
+    void Paint(Material m, Color c)
+    {
+        if (m.HasProperty(BaseColor)) m.SetColor(BaseColor, c);
+        if (replaceTexture && m.HasProperty(BaseMap)) m.SetTexture(BaseMap, null);
     }
 
     public void ToggleEditTarget()
@@ -93,30 +105,31 @@ public class ColorCustomizer : MonoBehaviour
 
     public void SetStripes(float value)
     {
-        if (mats == null) return;
-        foreach (Material m in mats)
-            if (m.HasProperty(Stripes)) m.SetFloat(Stripes, value);
+        foreach (Saved s in shirt)
+            if (s.twoTone) s.mat.SetFloat(Stripes, value);
     }
 
     public void ResetColor()
     {
-        if (mats == null) return;
-        for (int i = 0; i < mats.Length; i++)
-        {
-            if (mats[i].HasProperty(ColorA))
-            {
-                mats[i].SetColor(ColorA, originalA[i]);
-                mats[i].SetColor(ColorB, originalB[i]);
-                mats[i].SetFloat(Stripes, originalStripes[i]);
-            }
-            else
-            {
-                if (mats[i].HasProperty(BaseColor)) mats[i].SetColor(BaseColor, originalColors[i]);
-                if (mats[i].HasProperty(BaseMap)) mats[i].SetTexture(BaseMap, originalTextures[i]);
-            }
-        }
+        Restore(shirt);
+        Restore(extras);
         editB = false;
         UpdateLabel();
+    }
+
+    void Restore(List<Saved> list)
+    {
+        foreach (Saved s in list)
+        {
+            if (s.twoTone)
+            {
+                s.mat.SetColor(ColorA, s.a);
+                s.mat.SetColor(ColorB, s.b);
+                s.mat.SetFloat(Stripes, s.stripes);
+            }
+            if (s.mat.HasProperty(BaseColor)) s.mat.SetColor(BaseColor, s.baseColor);
+            if (s.mat.HasProperty(BaseMap)) s.mat.SetTexture(BaseMap, s.baseMap);
+        }
     }
 
     void UpdateLabel()

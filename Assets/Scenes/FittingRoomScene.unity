@@ -2757,6 +2757,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ColorCustomizer
   target: {fileID: 1856282077}
   replaceTexture: 1
+  extraTargets:
+  - {fileID: 1717737195}
   modeLabel: {fileID: 1448514593}
   palette:
   - {r: 0.85, g: 0.1, b: 0.15, a: 1}
